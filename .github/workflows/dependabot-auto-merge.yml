@@ -14,7 +14,14 @@ jobs:
       actions: write
     steps:
       - name: Merge PR
-        run: gh pr merge --auto --squash "$PR_URL"
+        # Dependabot opens several PRs at once; retry when another merge moves the base branch
+        run: |
+          for attempt in 1 2 3 4 5; do
+            gh pr merge --auto --squash "$PR_URL" && exit 0
+            echo "Merge attempt ${attempt} failed, retrying..."
+            sleep $((attempt * 10))
+          done
+          exit 1
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
