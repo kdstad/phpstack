@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM docker.io/library/php:8.5-fpm-trixie@sha256:e81fa4b7089f932d3e23969ce12ba0b562e0dd30043cbea8f4247fad895abbf2
+FROM docker.io/library/php:8.5-fpm-trixie@sha256:c6cb64a753202fc3d7f8b293226bc349cd78ae8c19a67cf904a9c9891b60755e
 
 ENV TZ=Europe/Copenhagen
 
