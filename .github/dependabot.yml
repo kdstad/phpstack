@@ -1,28 +1,16 @@
 version: 2
 updates:
   - package-ecosystem: docker
-    directory: /8.2-fpm
+    directories:
+      - /8.2-fpm
+      - /8.5-fpm
+      - /httpd
     schedule:
       interval: daily
     cooldown:
       default-days: 1
+      exclude:
+        - '*'
     ignore:
       - dependency-name: '*'
         update-types: ['version-update:semver-major', 'version-update:semver-minor', 'version-update:semver-patch']
-
-  - package-ecosystem: docker
-    directory: /8.5-fpm
-    schedule:
-      interval: daily
-    cooldown:
-      default-days: 1
-    ignore:
-      - dependency-name: '*'
-        update-types: ['version-update:semver-major', 'version-update:semver-minor', 'version-update:semver-patch']
-
-  - package-ecosystem: docker
-    directory: /httpd
-    schedule:
-      interval: daily
-    cooldown:
-      default-days: 1

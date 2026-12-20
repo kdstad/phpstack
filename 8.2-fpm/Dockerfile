@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.2
+# syntax=docker/dockerfile:1
 FROM docker.io/library/php:8.2-fpm-trixie@sha256:40e4d045b8b062108dfacf0e4427d315159ce21d4897a1d044f48b494435f8c2
 
 ENV TZ=Europe/Copenhagen
