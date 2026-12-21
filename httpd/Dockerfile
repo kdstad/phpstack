@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM docker.io/library/httpd:2.4-trixie@sha256:b331fa0fc25d9362650f51e6476c6438c3d6964692341e29c1fb5e519c1ad376
+FROM docker.io/library/httpd:2.4-trixie@sha256:1d8c9f08f254f0c26dd44956602919754ee47cc82290f6ab57ea8b89ee9490fc
 
 ENV PHP_FPM_HOST=php
 ENV PHP_FPM_PORT=9000
