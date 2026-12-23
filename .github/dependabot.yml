@@ -1,12 +1,19 @@
 version: 2
+
+multi-ecosystem-groups:
+  docker-images:
+    schedule:
+      interval: daily
+
 updates:
   - package-ecosystem: docker
     directories:
       - /8.2-fpm
       - /8.5-fpm
       - /httpd
-    schedule:
-      interval: daily
+    patterns:
+      - '*'
+    multi-ecosystem-group: docker-images
     cooldown:
       default-days: 1
       exclude:
